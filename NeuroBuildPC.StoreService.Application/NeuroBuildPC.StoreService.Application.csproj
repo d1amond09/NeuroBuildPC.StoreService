@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Common\Dtos\" />
+    <Folder Include="UseCases\Components\Cooler\Commands\" />
+    <Folder Include="UseCases\Components\Cooler\Queries\" />
+    <Folder Include="UseCases\Components\Cpu\Commands\" />
+    <Folder Include="UseCases\Components\Cpu\Queries\" />
+    <Folder Include="UseCases\Components\Gpu\Commands\" />
+    <Folder Include="UseCases\Components\Gpu\Queries\" />
+    <Folder Include="UseCases\Components\Motherboard\Commands\" />
+    <Folder Include="UseCases\Components\Motherboard\Queries\" />
+    <Folder Include="UseCases\Components\PcCase\Commands\" />
+    <Folder Include="UseCases\Components\PcCase\Queries\" />
+    <Folder Include="UseCases\Components\PowerSupply\Commands\" />
+    <Folder Include="UseCases\Components\PowerSupply\Queries\" />
+    <Folder Include="UseCases\Components\Ram\Commands\" />
+    <Folder Include="UseCases\Components\Ram\Queries\" />
+    <Folder Include="UseCases\Components\Storage\Commands\" />
+    <Folder Include="UseCases\Components\Storage\Queries\" />
+    <Folder Include="UseCases\Dictionaries\CoolerType\Commands\" />
+    <Folder Include="UseCases\Dictionaries\CoolerType\Queries\" />
+    <Folder Include="UseCases\Dictionaries\FormFactor\Commands\" />
+    <Folder Include="UseCases\Dictionaries\FormFactor\Queries\" />
+    <Folder Include="UseCases\Dictionaries\MemoryType\Commands\" />
+    <Folder Include="UseCases\Dictionaries\MemoryType\Queries\" />
+    <Folder Include="UseCases\Dictionaries\SocketType\Commands\" />
+    <Folder Include="UseCases\Dictionaries\SocketType\Queries\" />
+    <Folder Include="UseCases\PcBuild\Commands\" />
+    <Folder Include="UseCases\PcBuild\Queries\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="14.1.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.1" />
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NeuroBuildPC.StoreService.Domain\NeuroBuildPC.StoreService.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

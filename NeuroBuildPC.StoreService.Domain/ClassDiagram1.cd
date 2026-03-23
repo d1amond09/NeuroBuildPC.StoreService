@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="NeuroBuildPC.StoreService.Domain.Aggregates.PcBuild" Collapsed="true">
+    <Position X="19" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CIIAgEEAAEAECAIAIyAAIhwIgACIAAEBAAAAEAAAoAg=</HashCode>
+      <FileName>Aggregates\PcBuild.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.Constants.ComponentTypes" Collapsed="true">
+    <Position X="23" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAABAAAAAACAAAAAAAAAAAICAAAAAAAAAAAACIAgA=</HashCode>
+      <FileName>Common\Constants\ComponentTypes.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.Dictionaries.CoolerType" Collapsed="true">
+    <Position X="24.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Common\Dictionaries\CoolerType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.Dictionaries.FormFactor" Collapsed="true">
+    <Position X="29" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Common\Dictionaries\FormFactor.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.Dictionaries.Manufacturer" Collapsed="true">
+    <Position X="31.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Common\Dictionaries\Manufacturer.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.Dictionaries.MemoryType" Collapsed="true">
+    <Position X="18" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Common\Dictionaries\MemoryType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.Dictionaries.SocketType" Collapsed="true">
+    <Position X="22.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Common\Dictionaries\SocketType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.Dictionaries.StorageType" Collapsed="true">
+    <Position X="26.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Common\Dictionaries\StorageType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.AuditableEntity" Collapsed="true">
+    <Position X="21.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAAAAACAAAACACAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>Common\AuditableEntity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.BaseEntity" Collapsed="true">
+    <Position X="20.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Common\BaseEntity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Common.PcComponent" Collapsed="true">
+    <Position X="20" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQgAQAAAAQAyAQAAEAgAAKAAAAEgIBAAAAABAAAAAAA=</HashCode>
+      <FileName>Common\PcComponent.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Components.Cooler" Collapsed="true">
+    <Position X="14.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAEGAgAQAAAAAAAAAAAAIAAAAQAAAAIAAAAAAAA=</HashCode>
+      <FileName>Components\Cooler.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Components.Cpu" Collapsed="true">
+    <Position X="19.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAYAAAAAKAABkEAABAAAAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>Components\Cpu.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Components.Gpu" Collapsed="true">
+    <Position X="23.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAQAAAAAAAAAAEAARAACEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Components\Gpu.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Components.Motherboard" Collapsed="true">
+    <Position X="28.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAQQAQAAAIAABkIQAAAAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>Components\Motherboard.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Components.PcCase" Collapsed="true">
+    <Position X="12.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAABAAAAAQAAAAAAAAAAAAAgAAAAAAAAAAEAAAAgA=</HashCode>
+      <FileName>Components\PcCase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Components.PowerSupply" Collapsed="true">
+    <Position X="17" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAABAAQAAAAAAAAAAAQAAAAAAAAAAACAAAAABA=</HashCode>
+      <FileName>Components\PowerSupply.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Components.Ram" Collapsed="true">
+    <Position X="21.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAEACAAQAAAAAAAAAAAAACAAAAQAACAAAABAAAA=</HashCode>
+      <FileName>Components\Ram.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NeuroBuildPC.StoreService.Domain.Components.Storage" Collapsed="true">
+    <Position X="26" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQAAQAAAAAAAQAAAAAAAAAAAAQAAAAgAAAAA=</HashCode>
+      <FileName>Components\Storage.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
