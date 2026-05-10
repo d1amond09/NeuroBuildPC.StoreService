@@ -9,7 +9,19 @@ public static class DependencyInjection
 		this IServiceCollection services,
 		IWebHostEnvironment environment)
 	{
-		services.AddSwagger();
+		services.AddSwaggerGen(c =>
+		{
+			c.SwaggerDoc("v1", new OpenApiInfo
+			{
+				Title = "NeuroBuildPC Store API",
+				Version = "v1",
+				Description = "API для магазина комплектующих с интеллектуальной проверкой совместимости"
+			});
+
+			var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+			var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+			if (File.Exists(xmlPath)) c.IncludeXmlComments(xmlPath);
+		});
 		services.AddCors(options =>
 		{
 			options.AddDefaultPolicy(builder =>

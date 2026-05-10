@@ -7,11 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Common\Dtos\" />
     <Folder Include="UseCases\Components\Cooler\Commands\" />
     <Folder Include="UseCases\Components\Cooler\Queries\" />
-    <Folder Include="UseCases\Components\Cpu\Commands\" />
-    <Folder Include="UseCases\Components\Cpu\Queries\" />
     <Folder Include="UseCases\Components\Gpu\Commands\" />
     <Folder Include="UseCases\Components\Gpu\Queries\" />
     <Folder Include="UseCases\Components\Motherboard\Commands\" />
@@ -37,6 +34,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="15.1.3" />
     <PackageReference Include="MediatR" Version="14.1.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.1" />
     <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.1" />

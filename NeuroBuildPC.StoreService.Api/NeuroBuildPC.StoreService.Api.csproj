@@ -19,10 +19,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\NeuroBuildPC.StoreService.Application\NeuroBuildPC.StoreService.Application.csproj" />
     <ProjectReference Include="..\NeuroBuildPC.StoreService.Domain\NeuroBuildPC.StoreService.Domain.csproj" />
     <ProjectReference Include="..\NeuroBuildPC.StoreService.Infrastructure\NeuroBuildPC.StoreService.Infrastructure.csproj" />
