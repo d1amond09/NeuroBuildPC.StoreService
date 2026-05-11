@@ -14,7 +14,7 @@ public class Storage : PcComponent
 	public int CapacityGB { get; private set; }
 	public int ReadSpeedMBps { get; private set; }
 
-	protected Storage() { }
+	protected Storage() : base() { }
 
 	public Storage(string name, Manufacturer manufacturer, decimal price, string? imageUrl, string? desc,
 		StorageType type, int capacity, int speed) : base(name, manufacturer, price, imageUrl, desc)

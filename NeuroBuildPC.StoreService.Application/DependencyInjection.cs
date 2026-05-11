@@ -10,7 +10,11 @@ public static class DependencyInjection
 	{
 		services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
-		services.AddAutoMapper(x => x.AddProfile(new MappingProfile()));
+		services.AddAutoMapper(x =>
+		{
+			x.AddProfile(new MappingProfile());
+			x.AddProfile(new ComponentWriteMappingProfile());
+		});
 
 		return services;
 	}

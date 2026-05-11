@@ -8,6 +8,7 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Common.Persistence;
 public class AppDbContext(DbContextOptions<AppDbContext> options)
 	: DbContext(options)
 {
+	public DbSet<Manufacturer> Manufacturers { get; set; }
 	public DbSet<MemoryType> MemoryTypes { get; set; }
 	public DbSet<FormFactor> FormFactors { get; set; }
 	public DbSet<SocketType> SocketTypes { get; set; }

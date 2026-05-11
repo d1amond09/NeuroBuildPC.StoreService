@@ -7,13 +7,12 @@ using NeuroBuildPC.StoreService.Application.Common.RequestFeatures;
 namespace NeuroBuildPC.StoreService.Application.UseCases.Components.CPUs.Queries.GetCpus;
 
 public class GetCpusHandler(IRepositoryManager repository, IMapper mapper)
-	: IRequestHandler<GetCpusQuery, (IEnumerable<CpuDto> Items, MetaData MetaData)>
+	: IRequestHandler<GetCpusQuery, (IEnumerable<CpuSummaryDto> Items, MetaData MetaData)>
 {
-	public async Task<(IEnumerable<CpuDto> Items, MetaData MetaData)> Handle(GetCpusQuery request, CancellationToken ct)
+	public async Task<(IEnumerable<CpuSummaryDto> Items, MetaData MetaData)> Handle(GetCpusQuery request, CancellationToken ct)
 	{
-		var cpusPaged = await repository.Cpu.GetAllAsync(request.Parameters, trackChanges: false);
-		var dtos = mapper.Map<IEnumerable<CpuDto>>(cpusPaged.Items);
-
-		return (dtos, cpusPaged.MetaData);
+		var itemsWithMetaData = await repository.Cpu.GetAllAsync(request.Parameters, false);
+		var dtos = mapper.Map<IEnumerable<CpuSummaryDto>>(itemsWithMetaData.Items);
+		return (dtos, itemsWithMetaData.MetaData!);
 	}
 }

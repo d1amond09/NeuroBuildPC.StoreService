@@ -5,4 +5,4 @@ using NeuroBuildPC.StoreService.Application.Common.RequestFeatures.ModelParamete
 
 namespace NeuroBuildPC.StoreService.Application.UseCases.Components.CPUs.Queries.GetCpus;
 
-public record GetCpusQuery(CpuParameters Parameters) : IRequest<(IEnumerable<CpuDto> Items, MetaData MetaData)>;
+public record GetCpusQuery(CpuParameters Parameters) : IRequest<(IEnumerable<CpuSummaryDto> Items, MetaData MetaData)>;

@@ -170,7 +170,7 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Manufacturer");
+                    b.ToTable("Manufacturers");
                 });
 
             modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Common.Dictionaries.MemoryType", b =>

@@ -1,9 +1,9 @@
-﻿using NeuroBuildPC.StoreService.Application.Common.RequestFeatures.ModelParameters;
+﻿using NeuroBuildPC.StoreService.Application.Common.RequestFeatures;
+using NeuroBuildPC.StoreService.Application.Common.RequestFeatures.ModelParameters;
 using NeuroBuildPC.StoreService.Domain.Common;
 using NeuroBuildPC.StoreService.Domain.Components;
 using NeuroBuildPC.StoreService.Infrastructure.Common.Persistence.Extensions.Utility;
 using System.Linq.Dynamic.Core;
-using System.Security.Cryptography;
 
 namespace NeuroBuildPC.StoreService.Infrastructure.Common.Persistence.Extensions;
 
@@ -21,6 +21,12 @@ public static class ComponentRepositoryExtensions
 		if (string.IsNullOrWhiteSpace(orderBy)) return items.OrderBy(c => c.Name);
 		var query = OrderQueryBuilder.CreateOrderQuery<T>(orderBy);
 		return string.IsNullOrWhiteSpace(query) ? items.OrderBy(c => c.Name) : items.OrderBy(query);
+	}
+
+	public static async Task<PagedList<T>> ToSearchedSortedPagedListAsync<T>(this IQueryable<T> items, ComponentParameters p) where T : PcComponent
+	{
+		var result = items.Search(p.SearchTerm).Sort(p.OrderBy);
+		return await PagedList<T>.ToPagedListAsync(result, p.PageNumber, p.PageSize);
 	}
 
 	public static IQueryable<Cpu> Filter(this IQueryable<Cpu> items, CpuParameters p) =>

@@ -4,7 +4,7 @@ namespace NeuroBuildPC.StoreService.Domain.Common;
 
 public abstract class PcComponent : AuditableEntity
 {
-	private readonly Dictionary<string, string> _additionalSpecifications = [];
+	private Dictionary<string, string> _additionalSpecifications = [];
 
 	public abstract string ComponentType { get; }
 	public Guid ManufacturerId { get; private set; }
@@ -15,7 +15,11 @@ public abstract class PcComponent : AuditableEntity
 
 	public int StockQuantity { get; protected set; }
 	public bool IsActive { get; protected set; }
-	public IReadOnlyDictionary<string, string> AdditionalSpecifications => _additionalSpecifications;
+	public Dictionary<string, string> AdditionalSpecifications
+	{
+		get => _additionalSpecifications;
+		protected set => _additionalSpecifications = value;
+	}
 
 	protected PcComponent() : base() { }
 

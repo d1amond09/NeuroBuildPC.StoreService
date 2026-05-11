@@ -12,13 +12,6 @@ public abstract class ComponentRepository<T, P>(AppDbContext db) : RepositoryBas
 {
 	public virtual async Task<PagedList<T>> GetAllAsync(P p, bool trackChanges)
 	{
-		var items = FindAll(trackChanges).Search(p.SearchTerm).Sort(p.OrderBy);
-		return await PagedList<T>.ToPagedListAsync(items, p.PageNumber, p.PageSize);
+		return await FindAll(trackChanges).ToSearchedSortedPagedListAsync(p);
 	}
-
-	public async Task<T?> GetByIdAsync(Guid id, bool trackChanges) =>
-		await FindByCondition(e => e.Id == id, trackChanges).SingleOrDefaultAsync();
-
-	public void CreateEntity(T entity) => Create(entity);
-	public void DeleteEntity(T entity) => Delete(entity);
 }

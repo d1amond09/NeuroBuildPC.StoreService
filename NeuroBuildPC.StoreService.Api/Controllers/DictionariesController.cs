@@ -1,32 +1,43 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using NeuroBuildPC.StoreService.Application.Common.Dtos;
+using NeuroBuildPC.StoreService.Application.UseCases.Dictionaries.Commands.CreateDictionaryItem;
+using NeuroBuildPC.StoreService.Application.UseCases.Dictionaries.Commands.DeleteDictionaryItem;
+using NeuroBuildPC.StoreService.Application.UseCases.Dictionaries.Commands.UpdateDictionaryItem;
+using NeuroBuildPC.StoreService.Application.UseCases.Dictionaries.Queries.GetDictionaryItems;
 using NeuroBuildPC.StoreService.Infrastructure.Common.Persistence;
 
 namespace NeuroBuildPC.StoreService.Api.Controllers;
 
-/*[Route("api/dictionaries")]
+[Route("api/dictionaries")]
 [ApiController]
-public class DictionariesController(AppDbContext context) : ControllerBase
+public class DictionariesController(IMediator mediator) : ControllerBase
 {
-	*//*[HttpGet("sockets")]
-	public async Task<IActionResult> GetSockets()
+	[HttpGet("{dictionaryType}")]
+	public async Task<IActionResult> GetDictionaryItems(string dictionaryType)
 	{
-		var sockets = await context.SocketTypes
-			.OrderBy(s => s.Name)
-			.Select(s => new { s.Id, s.Name })
-			.ToListAsync();
-
-		return Ok(sockets);
+		var result = await mediator.Send(new GetDictionaryItemsQuery(dictionaryType));
+		return Ok(result);
 	}
 
-	[HttpGet("manufacturers")]
-	public async Task<IActionResult> GetManufacturers()
+	[HttpPost("{dictionaryType}")]
+	public async Task<IActionResult> CreateDictionaryItem(string dictionaryType, [FromBody] CreateDictionaryItemDto dto)
 	{
-		var brands = await context.Manufacturers
-			.OrderBy(b => b.Name)
-			.Select(b => new { b.Id, b.Name })
-			.ToListAsync();
+		var result = await mediator.Send(new CreateDictionaryItemCommand(dictionaryType, dto.Name));
+		return CreatedAtAction(nameof(GetDictionaryItems), new { dictionaryType, id = result.Id }, result);
+	}
 
-		return Ok(brands);
-	}*//*
+	[HttpPut("{dictionaryType}/{id:guid}")]
+	public async Task<IActionResult> UpdateDictionaryItem(string dictionaryType, Guid id, [FromBody] UpdateDictionaryItemDto dto)
+	{
+		var result = await mediator.Send(new UpdateDictionaryItemCommand(dictionaryType, id, dto.Name));
+		return result ? NoContent() : NotFound();
+	}
+
+	[HttpDelete("{dictionaryType}/{id:guid}")]
+	public async Task<IActionResult> DeleteDictionaryItem(string dictionaryType, Guid id)
+	{
+		var result = await mediator.Send(new DeleteDictionaryItemCommand(dictionaryType, id));
+		return result ? NoContent() : NotFound();
+	}
 }
-*/

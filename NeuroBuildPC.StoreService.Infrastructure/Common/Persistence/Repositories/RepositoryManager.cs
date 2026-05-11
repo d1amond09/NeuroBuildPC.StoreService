@@ -1,36 +1,27 @@
 ﻿using NeuroBuildPC.StoreService.Application.Common.Interfaces;
+using NeuroBuildPC.StoreService.Infrastructure.Components.Dictionaries.Persistence;
 using NeuroBuildPC.StoreService.Infrastructure.Components.Persistence;
 using NeuroBuildPC.StoreService.Infrastructure.PCBuild.Persistence;
+using System.Collections;
 
 namespace NeuroBuildPC.StoreService.Infrastructure.Common.Persistence.Repositories;
 
-public class RepositoryManager : IRepositoryManager
+public class RepositoryManager(AppDbContext db) : IRepositoryManager
 {
-	private readonly AppDbContext _db;
-	private readonly Lazy<ICpuRepository> _cpu;
-	private readonly Lazy<IMotherboardRepository> _motherboard;
-	private readonly Lazy<IGpuRepository> _gpu;
-	private readonly Lazy<IRamRepository> _ram;
-	private readonly Lazy<IPsuRepository> _psu;
-	private readonly Lazy<ICaseRepository> _case;
-	private readonly Lazy<IStorageRepository> _storage;
-	private readonly Lazy<ICoolerRepository> _cooler;
-	private readonly Lazy<IPcBuildRepository> _pcBuild;
+	private readonly AppDbContext _db = db;
+	private readonly Lazy<ICpuRepository> _cpu = new(() => new CpuRepository(db));
+	private readonly Lazy<IMotherboardRepository> _motherboard = new(() => new MotherboardRepository(db));
+	private readonly Lazy<IGpuRepository> _gpu = new(() => new GpuRepository(db));
+	private readonly Lazy<IRamRepository> _ram = new(() => new RamRepository(db));
+	private readonly Lazy<IPsuRepository> _psu = new(() => new PsuRepository(db));
+	private readonly Lazy<ICaseRepository> _case = new(() => new PcCaseRepository(db));
+	private readonly Lazy<IStorageRepository> _storage = new(() => new StorageRepository(db));
+	private readonly Lazy<ICoolerRepository> _cooler = new(() => new CoolerRepository(db));
+	private readonly Lazy<IPcBuildRepository> _pcBuild = new(() => new PcBuildRepository(db));
+	private readonly Lazy<IPcComponentRepository> _component = new(() => new PcComponentRepository(db));
+	private readonly Lazy<IDictionaryRepository> _dictionary = new(() => new DictionaryRepository(db));
 
-	public RepositoryManager(AppDbContext db)
-	{
-		_db = db;
-		_cpu = new Lazy<ICpuRepository>(() => new CpuRepository(_db));
-		_motherboard = new Lazy<IMotherboardRepository>(() => new MotherboardRepository(_db));
-		_gpu = new Lazy<IGpuRepository>(() => new GpuRepository(_db));
-		_ram = new Lazy<IRamRepository>(() => new RamRepository(_db));
-		_psu = new Lazy<IPsuRepository>(() => new PsuRepository(_db));
-		_case = new Lazy<ICaseRepository>(() => new PcCaseRepository(_db));
-		_storage = new Lazy<IStorageRepository>(() => new StorageRepository(_db));
-		_cooler = new Lazy<ICoolerRepository>(() => new CoolerRepository(_db));
-		_pcBuild = new Lazy<IPcBuildRepository>(() => new PcBuildRepository(_db));
-	}
-
+	public IDictionaryRepository Dictionary => _dictionary.Value;
 	public ICpuRepository Cpu => _cpu.Value;
 	public IMotherboardRepository Motherboard => _motherboard.Value;
 	public IGpuRepository Gpu => _gpu.Value;
@@ -40,6 +31,6 @@ public class RepositoryManager : IRepositoryManager
 	public IStorageRepository Storage => _storage.Value;
 	public ICoolerRepository Cooler => _cooler.Value;
 	public IPcBuildRepository PcBuild => _pcBuild.Value;
-
+	public IPcComponentRepository Component => _component.Value;
 	public async Task SaveAsync() => await _db.SaveChangesAsync();
 }

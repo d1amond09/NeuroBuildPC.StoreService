@@ -27,7 +27,7 @@ public class Cooler : PcComponent
 		HeightMm = height;
 	}
 
-	protected Cooler() { }
+	protected Cooler() : base() { }
 
 	public void AddSupportedSocket(SocketType socket)
 	{

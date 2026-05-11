@@ -14,7 +14,7 @@ public class Gpu : PcComponent
 	public int TdpWattage { get; private set; }
 	public int RecommendedPsuWattage { get; private set; }
 
-	protected Gpu() { }
+	protected Gpu() : base() { }
 
 	public Gpu(string name, Manufacturer manufacturer, decimal price, string? imageUrl, string? desc,
 		string chipset, int vram, int length, int tdp, int recPsu) : base(name, manufacturer, price, imageUrl, desc)

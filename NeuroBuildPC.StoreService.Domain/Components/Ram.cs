@@ -16,7 +16,7 @@ public class Ram : PcComponent
 	public int SpeedMHz { get; private set; }
 	public int CasLatency { get; private set; }
 
-	protected Ram() { }
+	protected Ram() : base() { }
 		 
 	public Ram(string name, Manufacturer manufacturer, decimal price, string? imageUrl, string? desc,
 		MemoryType type, int capacity, int modules, int speed, int cl) : base(name, manufacturer, price, imageUrl, desc)

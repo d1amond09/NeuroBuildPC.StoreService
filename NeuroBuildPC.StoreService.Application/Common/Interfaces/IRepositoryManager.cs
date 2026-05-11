@@ -2,6 +2,8 @@
 
 public interface IRepositoryManager
 {
+	IDictionaryRepository Dictionary { get; }
+	IPcComponentRepository Component { get; }
 	ICpuRepository Cpu { get; }
 	IMotherboardRepository Motherboard { get; }
 	IGpuRepository Gpu { get; }

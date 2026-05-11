@@ -34,5 +34,5 @@ public class Cpu : PcComponent
 		HasIntegratedGraphics = hasGraphics;
 	}
 
-	protected Cpu() { }
+	protected Cpu() : base() { }
 }

@@ -1,37 +1,80 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using NeuroBuildPC.StoreService.Application.Common.Interfaces;
-using NeuroBuildPC.StoreService.Domain.Aggregates;
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using NeuroBuildPC.StoreService.Application.Common.Dtos;
+using NeuroBuildPC.StoreService.Application.Common.RequestFeatures.ModelParameters;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.AddComponentToBuild;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.CreatePcBuild;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.DeletePcBuild;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.RemoveComponentFromBuild;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.UpdatePcBuild;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Queries.CheckBuildCompatibility;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Queries.GetPcBuildById;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Queries.GetPcBuilds;
+using System.Text.Json;
 
 namespace NeuroBuildPC.StoreService.Api.Controllers;
 
 [Route("api/pc-builds")]
 [ApiController]
-public class PcBuildsController(IRepositoryManager repository) : ControllerBase
+public class PcBuildsController(IMediator mediator) : ControllerBase
 {
-	private readonly IRepositoryManager _repository = repository;
+	[HttpGet]
+	[ProducesResponseType(200)]
+	public async Task<IActionResult> GetBuilds([FromQuery] PcBuildParameters parameters)
+	{
+		var (items, metaData) = await mediator.Send(new GetPcBuildsQuery(parameters));
+
+		Response.Headers.Append("X-Pagination", JsonSerializer.Serialize(metaData));
+
+		return Ok(items);
+	}
 
 	[HttpGet("{id:guid}")]
-	[ProducesResponseType(200)]
-	[ProducesResponseType(404)]
-	public async Task<IActionResult> GetBuildById(Guid id)
+	public async Task<IActionResult> GetBuild(Guid id)
 	{
-		var build = await _repository.PcBuild.GetBuildAsync(id, trackChanges: false);
-
-		if (build == null)
-			return NotFound(new { Message = $"Сборка с ID {id} не найдена." });
-
-		return Ok(build);
+		var result = await mediator.Send(new GetPcBuildByIdQuery(id));
+		return result == null ? NotFound() : Ok(result);
 	}
 
 	[HttpPost]
-	[ProducesResponseType(201)]
-	public async Task<IActionResult> CreateNewBuild([FromBody] string buildName, [FromHeader] Guid userId)
+	public async Task<IActionResult> CreateBuild([FromBody] CreatePcBuildDto dto)
 	{
-		var newBuild = new PcBuild(userId, buildName);
+		var result = await mediator.Send(new CreatePcBuildCommand(dto.Name, dto.UserId));
+		return CreatedAtAction(nameof(GetBuild), new { id = result.Id }, result);
+	}
 
-		_repository.PcBuild.CreateBuild(newBuild);
-		await _repository.SaveAsync();
+	[HttpPut("{id:guid}")]
+	public async Task<IActionResult> UpdateBuild(Guid id, [FromBody] UpdatePcBuildDto dto)
+	{
+		var result = await mediator.Send(new UpdatePcBuildCommand(id, dto.Name));
+		return result ? NoContent() : NotFound();
+	}
 
-		return CreatedAtAction(nameof(GetBuildById), new { id = newBuild.Id }, newBuild);
+	[HttpDelete("{id:guid}")]
+	public async Task<IActionResult> DeleteBuild(Guid id)
+	{
+		var result = await mediator.Send(new DeletePcBuildCommand(id));
+		return result ? NoContent() : NotFound();
+	}
+
+	[HttpPost("{buildId:guid}/components")]
+	public async Task<IActionResult> AddComponent(Guid buildId, [FromBody] Guid componentId)
+	{
+		var result = await mediator.Send(new AddComponentToBuildCommand(buildId, componentId));
+		return result ? Ok() : BadRequest("Сборка или компонент не найдены.");
+	}
+
+	[HttpDelete("{buildId:guid}/components/{componentType}")]
+	public async Task<IActionResult> RemoveComponent(Guid buildId, string componentType)
+	{
+		var result = await mediator.Send(new RemoveComponentFromBuildCommand(buildId, componentType));
+		return result ? NoContent() : NotFound();
+	}
+
+	[HttpPost("{buildId:guid}/check-compatibility")]
+	public async Task<IActionResult> CheckCompatibility(Guid buildId)
+	{
+		var result = await mediator.Send(new CheckBuildCompatibilityQuery(buildId));
+		return Ok(result);
 	}
 }

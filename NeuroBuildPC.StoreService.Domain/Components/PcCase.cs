@@ -14,7 +14,7 @@ public class PcCase : PcComponent
 	public int MaxGpuLengthMm { get; private set; }
 	public int MaxCpuCoolerHeightMm { get; private set; }
 
-	protected PcCase() { }
+	protected PcCase() : base() { }
 
 	public PcCase(string name, Manufacturer manufacturer, decimal price, string? imageUrl, string? desc,
 		FormFactor maxMoboSize, int maxGpu, int maxCooler) : base(name, manufacturer, price, imageUrl, desc)

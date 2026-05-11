@@ -2,6 +2,8 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NeuroBuildPC.StoreService.Application.Common.Interfaces;
+using NeuroBuildPC.StoreService.Infrastructure.Ai;
+using NeuroBuildPC.StoreService.Infrastructure.Common.Configurations;
 using NeuroBuildPC.StoreService.Infrastructure.Common.Persistence;
 using NeuroBuildPC.StoreService.Infrastructure.Common.Persistence.Repositories;
 
@@ -26,6 +28,7 @@ public static class DependencyInjection
 
 	private static IServiceCollection AddServices(this IServiceCollection services)
 	{
+		services.AddScoped<ICompatibilityAiService, GeminiCompatibilityService>();
 		return services;
 	}
 

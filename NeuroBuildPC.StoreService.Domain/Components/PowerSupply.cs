@@ -15,7 +15,7 @@ public class PowerSupply : PcComponent
 	public string EfficiencyRating { get; private set; }
 	public bool IsModular { get; private set; }
 
-	protected PowerSupply() { }
+	protected PowerSupply() : base() { }
 
 	public PowerSupply(string name, Manufacturer manufacturer, decimal price, string? imageUrl, string? desc,
 		FormFactor formFactor, int wattage, string efficiency, bool isModular) : base(name, manufacturer, price, imageUrl, desc)

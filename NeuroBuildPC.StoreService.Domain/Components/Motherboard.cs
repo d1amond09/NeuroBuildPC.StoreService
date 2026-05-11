@@ -22,7 +22,7 @@ public class Motherboard : PcComponent
 	public int MaxMemoryCapacityGB { get; private set; }
 	public int M2Slots { get; private set; }
 
-	protected Motherboard() { }
+	protected Motherboard() : base() { }
 
 	public Motherboard(string name, Manufacturer manufacturer, decimal price, string? imageUrl, string? desc,
 		SocketType socket, FormFactor formFactor, MemoryType memory, string chipset, int slots, int maxMem, int m2Slots) : base(name, manufacturer, price, imageUrl, desc)

@@ -57,9 +57,10 @@ public class PcBuild : BaseEntity
 
 	public void AddStorage(Storage storage)
 	{
-		if (_storages.Count >= 4) throw new InvalidOperationException("Storage limit reached");
-		_storages.Add(storage);
+		if (!_storages.Any(s => s.Id == storage.Id))
+			_storages.Add(storage);
 	}
+
 	public void RemoveStorage(Guid storageId)
 	{
 		var storage = _storages.FirstOrDefault(s => s.Id == storageId);
@@ -100,5 +101,18 @@ public class PcBuild : BaseEntity
 				return false;
 		}
 		return true;
+	}
+
+	public IEnumerable<PcComponent> GetAllComponents()
+	{
+		if (SelectedCpu != null) yield return SelectedCpu;
+		if (SelectedMotherboard != null) yield return SelectedMotherboard;
+		if (SelectedGpu != null) yield return SelectedGpu;
+		if (SelectedRam != null) yield return SelectedRam;
+		if (SelectedPsu != null) yield return SelectedPsu;
+		if (SelectedCase != null) yield return SelectedCase;
+		if (SelectedCooler != null) yield return SelectedCooler;
+		foreach (var storage in Storages)
+			yield return storage;
 	}
 }
