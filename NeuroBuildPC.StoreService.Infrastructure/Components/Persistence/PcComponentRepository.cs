@@ -1,8 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NeuroBuildPC.StoreService.Application.Common.Interfaces;
+using NeuroBuildPC.StoreService.Application.Common.RequestFeatures;
+using NeuroBuildPC.StoreService.Application.Common.RequestFeatures.ModelParameters;
 using NeuroBuildPC.StoreService.Domain.Common;
 using NeuroBuildPC.StoreService.Domain.Components;
 using NeuroBuildPC.StoreService.Infrastructure.Common.Persistence;
+using NeuroBuildPC.StoreService.Infrastructure.Common.Persistence.Extensions;
 
 namespace NeuroBuildPC.StoreService.Infrastructure.Components.Persistence;
 
@@ -25,4 +28,16 @@ public class PcComponentRepository(AppDbContext db) : RepositoryBase<PcComponent
 			.Include(c => (c as Cooler)!.SupportedSockets)
 
 			.SingleOrDefaultAsync();
+
+
+	public async Task<PagedList<PcComponent>> GetAllAsync(ComponentParameters p, bool trackChanges)
+	{
+		var items = FindAll(trackChanges)
+			.Include(c => c.Manufacturer)
+			.AsQueryable();
+
+		var filtered = items.FilterBase(p).Search(p.SearchTerm).Sort(p.OrderBy);
+
+		return await PagedList<PcComponent>.ToPagedListAsync(filtered, p.PageNumber, p.PageSize);
+	}
 }

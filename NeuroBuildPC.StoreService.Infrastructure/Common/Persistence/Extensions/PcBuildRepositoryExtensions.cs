@@ -8,7 +8,7 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Common.Persistence.Extensions
 public static class RepositoryPcBuildExtensions
 {
 	public static IQueryable<PcBuild> Filter(this IQueryable<PcBuild> builds, PcBuildParameters p) =>
-		builds.Where(b => p.UserId == null || b.UserId == p.UserId);
+		builds.Where(b => (p.UserId == null || b.UserId == p.UserId) && !b.IsOrdered);
 
 	public static IQueryable<PcBuild> Search(this IQueryable<PcBuild> builds, string? searchTerm)
 	{

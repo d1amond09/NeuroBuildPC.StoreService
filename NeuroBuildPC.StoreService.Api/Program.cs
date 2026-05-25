@@ -1,10 +1,8 @@
 using NeuroBuildPC.StoreService.Api;
 using NeuroBuildPC.StoreService.Application;
 using NeuroBuildPC.StoreService.Infrastructure;
-using NeuroBuildPC.StoreService.Infrastructure.Common.Configurations;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.Configure<LlmSettings>(builder.Configuration.GetSection("LlmSettings"));
 
 builder.Services
 	.AddInfrastructure(builder.Configuration)
@@ -25,5 +23,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors();
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapControllers();
 app.Run();

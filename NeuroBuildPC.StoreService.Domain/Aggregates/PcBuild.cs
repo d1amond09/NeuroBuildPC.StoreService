@@ -8,7 +8,8 @@ public class PcBuild : BaseEntity
 	public Guid UserId { get; private set; }
 	public string BuildName { get; private set; }
 	public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
-
+	public double? AiCompatibilityScore { get; private set; }
+	public bool IsAiChecked { get; private set; }
 	public Cpu? SelectedCpu { get; private set; }
 	public Motherboard? SelectedMotherboard { get; private set; }
 	public Gpu? SelectedGpu { get; private set; }
@@ -16,18 +17,32 @@ public class PcBuild : BaseEntity
 	public PowerSupply? SelectedPsu { get; private set; }
 	public PcCase? SelectedCase { get; private set; }
 	public Cooler? SelectedCooler { get; private set; }
-
-	private readonly List<Storage> _storages = [];
-
+	public bool IsOrdered { get; private set; } = false;
+	private readonly List<PcBuildStorage> _storages = [];
+	public IReadOnlyCollection<PcBuildStorage> Storages => _storages.AsReadOnly();
 	public PcBuild(Guid userId, string buildName) : base()
 	{
 		UserId = userId;
 		BuildName = string.IsNullOrWhiteSpace(buildName) ? "New build" : buildName;
 	}
 
-	protected PcBuild() { }
+	public void MarkAsOrdered()
+	{
+		IsOrdered = true;
+	}
 
-	public IReadOnlyCollection<Storage> Storages => _storages.AsReadOnly();
+	public void RestoreFromOrder()
+	{
+		IsOrdered = false;
+	}
+
+	public void UpdateAiScore(double score)
+	{
+		AiCompatibilityScore = score;
+		IsAiChecked = true;
+	}
+
+	protected PcBuild() { }
 
 	public void RenameBuild(string newName)
 	{
@@ -57,13 +72,12 @@ public class PcBuild : BaseEntity
 
 	public void AddStorage(Storage storage)
 	{
-		if (!_storages.Any(s => s.Id == storage.Id))
-			_storages.Add(storage);
+		_storages.Add(new PcBuildStorage(this.Id, storage.Id) { Storage = storage });
 	}
 
 	public void RemoveStorage(Guid storageId)
 	{
-		var storage = _storages.FirstOrDefault(s => s.Id == storageId);
+		var storage = _storages.FirstOrDefault(s => s.StorageId == storageId);
 		if (storage != null) _storages.Remove(storage);
 	}
 
@@ -78,7 +92,7 @@ public class PcBuild : BaseEntity
 		if (SelectedCase != null) total += SelectedCase.Price;
 		if (SelectedCooler != null) total += SelectedCooler.Price;
 
-		total += _storages.Sum(s => s.Price);
+		total += _storages.Sum(s => s.Storage?.Price ?? 0);
 		return total;
 	}
 
@@ -112,7 +126,7 @@ public class PcBuild : BaseEntity
 		if (SelectedPsu != null) yield return SelectedPsu;
 		if (SelectedCase != null) yield return SelectedCase;
 		if (SelectedCooler != null) yield return SelectedCooler;
-		foreach (var storage in Storages)
-			yield return storage;
+		foreach (var storage in _storages)
+			if (storage.Storage != null) yield return storage.Storage;
 	}
 }

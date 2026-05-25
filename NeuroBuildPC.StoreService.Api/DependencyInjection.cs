@@ -9,19 +9,7 @@ public static class DependencyInjection
 		this IServiceCollection services,
 		IWebHostEnvironment environment)
 	{
-		services.AddSwaggerGen(c =>
-		{
-			c.SwaggerDoc("v1", new OpenApiInfo
-			{
-				Title = "NeuroBuildPC Store API",
-				Version = "v1",
-				Description = "API для магазина комплектующих с интеллектуальной проверкой совместимости"
-			});
-
-			var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
-			var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
-			if (File.Exists(xmlPath)) c.IncludeXmlComments(xmlPath);
-		});
+		services.AddSwagger();
 		services.AddCors(options =>
 		{
 			options.AddDefaultPolicy(builder =>
@@ -42,14 +30,18 @@ public static class DependencyInjection
 
 	public static IServiceCollection AddSwagger(this IServiceCollection services)
 	{
-		services.AddSwaggerGen(s =>
+		services.AddSwaggerGen(c =>
 		{
-			s.SwaggerDoc("v1", new OpenApiInfo
+			c.SwaggerDoc("v1", new OpenApiInfo
 			{
-				Title = "NeuroBuildPC StoreService API",
-				Version = "v1"
+				Title = "NeuroBuildPC Store API",
+				Version = "v1",
+				Description = "API для магазина комплектующих с интеллектуальной проверкой совместимости"
 			});
-			s.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
+
+			var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+			var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+			if (File.Exists(xmlPath)) c.IncludeXmlComments(xmlPath);
 		});
 
 		return services;

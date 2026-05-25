@@ -37,11 +37,81 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Migrations
                     b.ToTable("CoolerSupportedSockets");
                 });
 
+            modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Aggregates.AiConfiguration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ApiKey")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ModelName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AiConfigurations");
+                });
+
+            modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Aggregates.Order", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BuildId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PaymentMethod")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("TransactionId")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BuildId");
+
+                    b.ToTable("Orders");
+                });
+
             modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Aggregates.PcBuild", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<double?>("AiCompatibilityScore")
+                        .HasColumnType("double precision");
 
                     b.Property<string>("BuildName")
                         .IsRequired()
@@ -50,6 +120,12 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsAiChecked")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsOrdered")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -96,6 +172,27 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Migrations
                     b.HasIndex("SelectedRamId");
 
                     b.ToTable("PcBuilds", (string)null);
+                });
+
+            modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Aggregates.PcBuildStorage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("PcBuildId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("StorageId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PcBuildId");
+
+                    b.HasIndex("StorageId");
+
+                    b.ToTable("BuildStorageItems", (string)null);
                 });
 
             modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Common.Dictionaries.CoolerType", b =>
@@ -310,21 +407,6 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Migrations
                     b.HasDiscriminator<string>("ComponentKind").HasValue("PcComponent");
 
                     b.UseTphMappingStrategy();
-                });
-
-            modelBuilder.Entity("PcBuildStorages", b =>
-                {
-                    b.Property<Guid>("PcBuildId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("StoragesId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("PcBuildId", "StoragesId");
-
-                    b.HasIndex("StoragesId");
-
-                    b.ToTable("PcBuildStorages");
                 });
 
             modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Components.Cooler", b =>
@@ -553,6 +635,17 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Aggregates.Order", b =>
+                {
+                    b.HasOne("NeuroBuildPC.StoreService.Domain.Aggregates.PcBuild", "Build")
+                        .WithMany()
+                        .HasForeignKey("BuildId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Build");
+                });
+
             modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Aggregates.PcBuild", b =>
                 {
                     b.HasOne("NeuroBuildPC.StoreService.Domain.Components.PcCase", "SelectedCase")
@@ -605,6 +698,23 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Migrations
                     b.Navigation("SelectedRam");
                 });
 
+            modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Aggregates.PcBuildStorage", b =>
+                {
+                    b.HasOne("NeuroBuildPC.StoreService.Domain.Aggregates.PcBuild", null)
+                        .WithMany("Storages")
+                        .HasForeignKey("PcBuildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("NeuroBuildPC.StoreService.Domain.Components.Storage", "Storage")
+                        .WithMany()
+                        .HasForeignKey("StorageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Storage");
+                });
+
             modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Common.PcComponent", b =>
                 {
                     b.HasOne("NeuroBuildPC.StoreService.Domain.Common.Dictionaries.Manufacturer", "Manufacturer")
@@ -614,21 +724,6 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Manufacturer");
-                });
-
-            modelBuilder.Entity("PcBuildStorages", b =>
-                {
-                    b.HasOne("NeuroBuildPC.StoreService.Domain.Aggregates.PcBuild", null)
-                        .WithMany()
-                        .HasForeignKey("PcBuildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("NeuroBuildPC.StoreService.Domain.Components.Storage", null)
-                        .WithMany()
-                        .HasForeignKey("StoragesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Components.Cooler", b =>
@@ -730,6 +825,11 @@ namespace NeuroBuildPC.StoreService.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("StorageType");
+                });
+
+            modelBuilder.Entity("NeuroBuildPC.StoreService.Domain.Aggregates.PcBuild", b =>
+                {
+                    b.Navigation("Storages");
                 });
 #pragma warning restore 612, 618
         }

@@ -21,6 +21,9 @@ public class RemoveComponentFromBuildHandler(IRepositoryManager repository)
 			case ComponentTypes.Psu: build.RemovePowerSupply(); break;
 			case ComponentTypes.Case: build.RemoveCase(); break;
 			case ComponentTypes.Cooler: build.RemoveCooler(); break;
+			case ComponentTypes.Storage:
+				if (request.ComponentId.HasValue) build.RemoveStorage(request.ComponentId.Value);
+				break;
 			default: return false;
 		}
 

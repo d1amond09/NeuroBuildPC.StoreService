@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NeuroBuildPC.StoreService.Domain.Aggregates;
+using System.Reflection.Emit;
 
 namespace NeuroBuildPC.StoreService.Infrastructure.Common.Persistence.Configurations;
 
@@ -21,8 +22,9 @@ public class PcBuildConfiguration : IEntityTypeConfiguration<PcBuild>
 		builder.HasOne(b => b.SelectedCooler).WithMany().OnDelete(DeleteBehavior.SetNull);
 
 		builder.HasMany(b => b.Storages)
-			.WithMany()
-			.UsingEntity("PcBuildStorages"); 
+			.WithOne()
+			.HasForeignKey(ps => ps.PcBuildId)
+			.OnDelete(DeleteBehavior.Cascade);
 
 		builder.Navigation(b => b.Storages)
 			.UsePropertyAccessMode(PropertyAccessMode.Field);

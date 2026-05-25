@@ -2,6 +2,7 @@
 
 public class GpuParameters : ComponentParameters 
 { 
-	public int? MinVramGB { get; set; } 
+	public int? MinVramGB { get; set; }
+	public GpuParameters() => OrderBy = "name";
 }
 

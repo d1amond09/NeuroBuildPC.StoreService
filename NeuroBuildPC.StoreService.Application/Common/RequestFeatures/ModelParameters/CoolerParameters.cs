@@ -3,4 +3,5 @@
 public class CoolerParameters : ComponentParameters 
 {
 	public Guid? SocketTypeId { get; set; }
+	public CoolerParameters() => OrderBy = "name";
 }

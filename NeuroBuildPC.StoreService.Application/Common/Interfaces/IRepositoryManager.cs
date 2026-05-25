@@ -1,4 +1,6 @@
-﻿namespace NeuroBuildPC.StoreService.Application.Common.Interfaces;
+﻿using NeuroBuildPC.StoreService.Domain.Aggregates;
+
+namespace NeuroBuildPC.StoreService.Application.Common.Interfaces;
 
 public interface IRepositoryManager
 {
@@ -13,5 +15,7 @@ public interface IRepositoryManager
 	IStorageRepository Storage { get; }
 	ICoolerRepository Cooler { get; }
 	IPcBuildRepository PcBuild { get; }
+	IOrderRepository Order { get; }
+	IAiConfigurationRepository AiConfiguration { get; }
 	Task SaveAsync();
 }

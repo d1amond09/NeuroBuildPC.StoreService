@@ -97,16 +97,19 @@ public class MappingProfile : Profile
 		CreateMap<Cooler, CoolerDetailsDto>()
 			.ForMember(d => d.CoolerTypeName, o => o.MapFrom(s => s.CoolerType.Name))
 			.ForMember(d => d.SupportedSockets, o => o.MapFrom(s => s.SupportedSockets.Select(x => x.Name)))
-			.ForMember(d => d.ManufacturerName, o => o.MapFrom(s => s.Manufacturer.Name));
+			.ForMember(d => d.ManufacturerName, o => o.MapFrom(s => s.Manufacturer.Name))
+			.ForMember(d => d.SupportedSocketIds, o => o.MapFrom(s => s.SupportedSockets.Select(x => x.Id)));
 
 		CreateMap<PcBuild, PcBuildDetailsDto>()
 			.ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.BuildName))
-			.ForMember(dest => dest.TotalPrice, opt => opt.MapFrom(src => src.CalculateTotalPrice()));
+			.ForMember(dest => dest.TotalPrice, opt => opt.MapFrom(src => src.CalculateTotalPrice()))
+			.ForMember(dest => dest.Storages, opt => opt.MapFrom(src => src.Storages.Select(x => x.Storage)))
+			.ForMember(dest => dest.AiCompatibilityScore, opt => opt.MapFrom(src => src.AiCompatibilityScore))
+			.ForMember(dest => dest.IsAiChecked, opt => opt.MapFrom(src => src.IsAiChecked));
 
 		CreateMap<PcBuild, PcBuildSummaryDto>()
 			.ForMember(d => d.Name, opt => opt.MapFrom(s => s.BuildName))
 			.ForMember(d => d.TotalPrice, opt => opt.MapFrom(s => s.CalculateTotalPrice()));
-
 	}
 }
 

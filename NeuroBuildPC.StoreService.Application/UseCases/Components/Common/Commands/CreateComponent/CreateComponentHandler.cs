@@ -13,6 +13,15 @@ public class CreateComponentHandler(IRepositoryManager repository, IMapper mappe
 	{
 		var entity = mapper.Map<PcComponent>(request.Dto);
 
+		if (entity is Domain.Components.Cooler cooler && request.Dto is CreateCoolerDto coolerDto)
+		{
+			var allSockets = await repository.Dictionary.GetAllAsync("sockettypes", true);
+			var socketsToAdd = allSockets.Where(s => coolerDto.SupportedSocketIds.Contains(s.Id))
+										 .Cast<Domain.Common.Dictionaries.SocketType>()
+										 .ToList();
+			cooler.UpdateSupportedSockets(socketsToAdd);
+		}
+
 		repository.Component.Create(entity);
 		await repository.SaveAsync();
 

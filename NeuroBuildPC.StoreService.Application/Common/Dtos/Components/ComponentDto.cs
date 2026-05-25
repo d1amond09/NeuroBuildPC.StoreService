@@ -147,6 +147,7 @@ public record CreateCoolerDto : CreateComponentBaseDto
 	[Required] public Guid CoolerTypeId { get; init; }
 	[Range(10, 1000)] public int MaxCoolingTdpW { get; init; }
 	[Range(10, 300)] public int HeightMm { get; init; }
+	public List<Guid> SupportedSocketIds { get; init; } = new(); 
 }
 
 
@@ -237,6 +238,7 @@ public record UpdateCoolerDto : UpdateComponentBaseDto
 	[Required] public Guid CoolerTypeId { get; init; }
 	[Range(10, 1000)] public int MaxCoolingTdpW { get; init; }
 	[Range(10, 300)] public int HeightMm { get; init; }
+	public List<Guid> SupportedSocketIds { get; init; } = new(); 
 }
 
 public record ComponentDetailsDto
@@ -328,4 +330,5 @@ public record CoolerDetailsDto : ComponentDetailsDto
 	public int MaxCoolingTdpW { get; init; }
 	public int HeightMm { get; init; }
 	public List<string> SupportedSockets { get; init; } = new();
+	public List<Guid> SupportedSocketIds { get; init; } = new(); 
 }

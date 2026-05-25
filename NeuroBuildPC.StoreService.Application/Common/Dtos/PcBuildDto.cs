@@ -17,7 +17,8 @@ public record PcBuildDetailsDto
 	public string Name { get; init; } = null!;
 	public Guid UserId { get; init; }
 	public decimal TotalPrice { get; init; }
-
+	public double? AiCompatibilityScore { get; private set; }
+	public bool IsAiChecked { get; private set; }
 	public DateTime CreatedAt { get; init; }
 	public CpuSummaryDto? SelectedCpu { get; init; }
 	public MotherboardSummaryDto? SelectedMotherboard { get; init; }

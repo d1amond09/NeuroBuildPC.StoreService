@@ -3,11 +3,12 @@ using Microsoft.AspNetCore.Mvc;
 using NeuroBuildPC.StoreService.Application.Common.Dtos;
 using NeuroBuildPC.StoreService.Application.Common.RequestFeatures.ModelParameters;
 using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.AddComponentToBuild;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.CheckBuildCompatibility;
 using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.CreatePcBuild;
 using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.DeletePcBuild;
 using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.RemoveComponentFromBuild;
+using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.RemoveStorageFromBuild;
 using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Commands.UpdatePcBuild;
-using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Queries.CheckBuildCompatibility;
 using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Queries.GetPcBuildById;
 using NeuroBuildPC.StoreService.Application.UseCases.PcBuilds.Queries.GetPcBuilds;
 using System.Text.Json;
@@ -65,16 +66,25 @@ public class PcBuildsController(IMediator mediator) : ControllerBase
 	}
 
 	[HttpDelete("{buildId:guid}/components/{componentType}")]
-	public async Task<IActionResult> RemoveComponent(Guid buildId, string componentType)
+	[HttpDelete("{buildId:guid}/components/{componentType}/{componentId:guid}")]
+	public async Task<IActionResult> RemoveComponent(Guid buildId, string componentType, Guid? componentId = null)
 	{
-		var result = await mediator.Send(new RemoveComponentFromBuildCommand(buildId, componentType));
+		var result = await mediator.Send(new RemoveComponentFromBuildCommand(buildId, componentType, componentId));
+		return result ? NoContent() : NotFound();
+	}
+
+
+	[HttpDelete("{buildId:guid}/components/storages/{storageId:guid}")]
+	public async Task<IActionResult> RemoveStorage(Guid buildId, Guid storageId)
+	{
+		var result = await mediator.Send(new RemoveStorageFromBuildCommand(buildId, storageId));
 		return result ? NoContent() : NotFound();
 	}
 
 	[HttpPost("{buildId:guid}/check-compatibility")]
 	public async Task<IActionResult> CheckCompatibility(Guid buildId)
 	{
-		var result = await mediator.Send(new CheckBuildCompatibilityQuery(buildId));
+		var result = await mediator.Send(new CheckBuildCompatibilityCommand(buildId));
 		return Ok(result);
 	}
 }

@@ -34,4 +34,10 @@ public class Cooler : PcComponent
 		if (!_supportedSockets.Any(s => s.Id == socket.Id))
 			_supportedSockets.Add(socket);
 	}
+
+	public void UpdateSupportedSockets(IEnumerable<SocketType> sockets)
+	{
+		_supportedSockets.Clear();
+		_supportedSockets.AddRange(sockets);
+	}
 }

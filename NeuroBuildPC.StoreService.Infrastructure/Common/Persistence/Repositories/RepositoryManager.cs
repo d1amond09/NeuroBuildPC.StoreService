@@ -1,8 +1,9 @@
 ﻿using NeuroBuildPC.StoreService.Application.Common.Interfaces;
+using NeuroBuildPC.StoreService.Infrastructure.Ai.Persistence;
 using NeuroBuildPC.StoreService.Infrastructure.Components.Dictionaries.Persistence;
 using NeuroBuildPC.StoreService.Infrastructure.Components.Persistence;
+using NeuroBuildPC.StoreService.Infrastructure.Orders.Persistence;
 using NeuroBuildPC.StoreService.Infrastructure.PCBuild.Persistence;
-using System.Collections;
 
 namespace NeuroBuildPC.StoreService.Infrastructure.Common.Persistence.Repositories;
 
@@ -20,7 +21,11 @@ public class RepositoryManager(AppDbContext db) : IRepositoryManager
 	private readonly Lazy<IPcBuildRepository> _pcBuild = new(() => new PcBuildRepository(db));
 	private readonly Lazy<IPcComponentRepository> _component = new(() => new PcComponentRepository(db));
 	private readonly Lazy<IDictionaryRepository> _dictionary = new(() => new DictionaryRepository(db));
+	private readonly Lazy<IOrderRepository> _order = new(() => new OrderRepository(db));
+	private readonly Lazy<IAiConfigurationRepository> _aiConfig = new(() => new AiConfigurationRepository(db));
 
+	public IOrderRepository Order => _order.Value;
+	public IAiConfigurationRepository AiConfiguration => _aiConfig.Value;
 	public IDictionaryRepository Dictionary => _dictionary.Value;
 	public ICpuRepository Cpu => _cpu.Value;
 	public IMotherboardRepository Motherboard => _motherboard.Value;

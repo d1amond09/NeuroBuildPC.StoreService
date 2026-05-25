@@ -19,8 +19,8 @@ public class PcBuildRepository(AppDbContext db) : RepositoryBase<PcBuild>(db), I
 			.Include(b => b.SelectedRam)
 			.Include(b => b.SelectedPsu)
 			.Include(b => b.SelectedCase)
-			 .Include(b => b.SelectedCooler).ThenInclude(c => c.CoolerType)
-			.Include(b => b.Storages)
+			.Include(b => b.SelectedCooler).ThenInclude(c => c.CoolerType)
+			.Include(b => b.Storages).ThenInclude(s => s.Storage)
 			.Filter(p)
 			.Search(p.SearchTerm)
 			.Sort(p.OrderBy);
@@ -31,13 +31,36 @@ public class PcBuildRepository(AppDbContext db) : RepositoryBase<PcBuild>(db), I
 	public async Task<PcBuild?> GetBuildAsync(Guid id, bool trackChanges) =>
 		await FindByCondition(b => b.Id == id, trackChanges)
 			.Include(b => b.SelectedCpu)
+				.ThenInclude(c => c.SocketType)
+			.Include(b => b.SelectedCpu)
+				.ThenInclude(c => c.SupportedMemory)
+
 			.Include(b => b.SelectedCase)
+				.ThenInclude(c => c.MaxMotherboardSize)
+
 			.Include(b => b.SelectedCooler)
+				.ThenInclude(c => c.CoolerType)
+			.Include(b => b.SelectedCooler)
+				.ThenInclude(c => c.SupportedSockets)
+
 			.Include(b => b.SelectedRam)
+				.ThenInclude(c => c.MemoryType)
+
 			.Include(b => b.SelectedPsu)
+				.ThenInclude(c => c.FormFactor)
+
 			.Include(b => b.SelectedMotherboard)
+				.ThenInclude(c => c.FormFactor)
+			.Include(b => b.SelectedMotherboard)
+				.ThenInclude(c => c.SupportedMemory)
+			.Include(b => b.SelectedMotherboard)
+				.ThenInclude(c => c.SocketType)
+
 			.Include(b => b.SelectedGpu)
-			.Include(b => b.Storages)
+
+
+			.Include(b => b.Storages).ThenInclude(s => s.Storage).ThenInclude(st => st.StorageType)
+
 			.SingleOrDefaultAsync();
 
 	public void CreateBuild(PcBuild build) => Create(build);

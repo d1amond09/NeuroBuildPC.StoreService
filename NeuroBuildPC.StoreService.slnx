@@ -3,4 +3,5 @@
   <Project Path="NeuroBuildPC.StoreService.Application/NeuroBuildPC.StoreService.Application.csproj" Id="081746ce-be23-4bef-a429-0c968e888bb0" />
   <Project Path="NeuroBuildPC.StoreService.Domain/NeuroBuildPC.StoreService.Domain.csproj" Id="bdb957b6-ad5a-413e-8659-b4eed6c9722e" />
   <Project Path="NeuroBuildPC.StoreService.Infrastructure/NeuroBuildPC.StoreService.Infrastructure.csproj" Id="f513f53d-3a5d-41a5-9273-f18e46d75d20" />
+  <Project Path="NeuroBuildPC.StoreService.Tests/NeuroBuildPC.StoreService.Tests.csproj" Id="27af581d-0ff1-46b7-964d-370e7041563a" />
 </Solution>

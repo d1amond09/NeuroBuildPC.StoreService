@@ -3,4 +3,5 @@
 public class CaseParameters : ComponentParameters 
 {
 	public Guid? MaxMotherboardSizeId { get; set; }
+	public CaseParameters() => OrderBy = "name";
 }
